@@ -21,7 +21,7 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 | 11 | 08,10 | 10 | Single-agent cited research with deterministic status and abstention. |
 | 12 | 11 | 10 | Local Langfuse and OpenTelemetry, prompt IDs, redacted trace and latency checks. |
 | 13 | 05 | 6 | Extend synthetic diff to stored section insertions, edits and deletions with amendment tests. |
-| 14 | 11,13 | 8 | Add MCP comparison and related-bill lookup for legislative research with dated claims. Split verifier to 27. |
+| 14 | 11,13 | 8 | Add MCP comparison and related-bill lookup for Hermes bill tracking. Test watchlist relevance and dated change summaries. Split verifier to 27. |
 | 15 | 11,13 | 10 | FastAPI health, bills, versions, diff and ask with validation, limits and timeouts. |
 | 16 | 15 | 12 | Replace dashboard framing with responsive editorial shell and searchable bill tracker, official links and freshness. |
 | 17 | 16 | 8 | Bill timeline and responsive comparison. Split Ask AI to 32. |
@@ -45,9 +45,9 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 | 30 | 26,29 | 10 | Schedule RSS and agency refresh in Airflow with replay tests. Weekly agent summarizes verified trends with citations and review gate. One Airflow schedule per briefing. |
 | 31 | 16,29 | 16 | Approved article API, featured home feed, searchable archive, labeled articles, provenance and methodology. Test mobile and keyboard use. |
 | 32 | 17 | 8 | Ask AI with dated queries, linked answers, conflicting evidence and unavailable states. |
-| 33 | 16,35 | 14 | NC overview, searchable library and accessible US map with three policy layers and explicit untracked states. |
+| 33 | 16,35 | 14 | NC overview, searchable library and accessible US map with three policy layers, approved Hermes research, verification dates and explicit untracked states. |
 | 34 | 16,20,26,36 | 12 | AI Lab displays allowlisted aggregate pipeline, agent and evaluation snapshots. Test redaction and missing metrics. |
-| 35 | 27 | 12 | Ingest approved agency rules, distinguish effective dates, expose cited regulatory lookup and extend research and verification tests. |
+| 35 | 27 | 12 | Ingest approved agency rules, distinguish effective dates, expose cited lookup and test Hermes map research against proposals and conflicting rules. |
 | 36 | 12 | 6 | Compare local prompt versions and structured output reliability. Record paired errors, tokens and latency. |
 | 37 | 36 | 6 | Optional approved cloud comparison with fixed cases and spending cap. |
 | 38 | 24 | 6 | Optional development experiment on matched tasks with isolated branches and human review time. |

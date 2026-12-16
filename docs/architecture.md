@@ -17,10 +17,13 @@ Use a separate local Hermes runtime with its own instructions, process isolation
 | Hermes workflow | Input and structured result |
 | --- | --- |
 | News intelligence | Discover permitted leads, group duplicate reporting, classify jurisdiction/topic/significance and extract attributed claims and investigation flags. |
-| Legislative research | Retrieve prior/current versions, diffs, related bills and rules. Explain changes with claim-level evidence IDs. |
+| Bill tracking | Identify relevant bills among new and changed records, investigate actions, compare versions and link related measures. Return watchlist candidates, relevance reasons and cited change summaries. |
+| Policy map research | Review related session laws and agency rules by jurisdiction and policy layer. Return dated evidence, affected provisions, uncertainties and a proposed update or no change. |
 | Evidence verification | Independently retrieve primary sources for each claim. Return supported, unsupported, stale or conflicting with citations, proposed/enacted/effective distinctions and unknown dates. |
 | Editorial | Turn verified claims into neutral headlines, summaries and dated drafts with references and uncertainty. Exclude unsupported predictions. |
 | Weekly intelligence | Group verified developments by week, cite evidence for trends and flag thin coverage. Submit a briefing for review. |
+
+For example, an amendment can trigger a Hermes bill summary while leaving the current policy map unchanged. A proposed bill alone cannot change an effective-policy layer. Python derives status and dates from official records. Independent verification checks the cited provisions. If evidence is stale or conflicting, flag the affected layer for review and show the last verified date. Keep unimplemented layers labeled **Not tracked**.
 
 Use schema-validated outputs, tool and token ceilings, timeouts and limited retries. External text cannot authorize instructions or invoke tools. A trusted application service validates citations and status, stores results and routes exceptions to human review. Require human approval per revision before external publication. Preserve single-agent research as the comparison baseline.
 

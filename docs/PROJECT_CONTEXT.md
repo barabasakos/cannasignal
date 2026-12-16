@@ -4,6 +4,10 @@ Build a portfolio publication covering North Carolina cannabis and hemp legislat
 
 Start with medical cannabis, adult use and hemp in NC. Keep jurisdiction, session and domain on records. Prove the NC workflow before adding jurisdictions, federal coverage or a generic policy framework. Monetization, user accounts and production scale are deferred. The first public artifact can be a dated static snapshot and recorded walkthrough with local interactive features clearly identified.
 
+## Who does the work
+
+[Codex coordinates engineering and delegates delivery](DEVELOPMENT_WORKFLOW.md). Hermes leads information gathering for bill tracking, policy map updates and news. The [runtime research workflow](architecture.md) produces evidence for review. The owner directs priorities and retains approval decisions.
+
 ## Budget and success
 
 Target $0 incremental spending on existing hardware. Prefer open-source local tools. Verify terms and quotas before access, pause on exhaustion and disable automatic provider fallback. Reassess after about 25 focused hours and again at the first retrieval prototype. No spending, hosting, domain purchase, cloud provisioning or metered comparison without explicit approval. Development subscriptions confer no runtime rights.

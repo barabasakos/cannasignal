@@ -9,6 +9,12 @@ Codex CLI and Hermes are interchangeable in a local macOS terminal. Keep command
 5. Update relevant docs and ADRs. Open a linked draft PR against main for approved work, report CI and update the issue within authorization. Record estimated vs actual focused hours when known. Review checks and wait for human merge approval. Verify acceptance before closure.
 6. Explain the engineering principle, alternatives, trade-offs and reproduction steps. Before compaction, reset or handoff, persist issue, branch, commit or pending files, decisions, test commands/outcomes, failures, blockers and next action in the PR, issue or local handoff if posting is restricted.
 
+## Default ownership
+
+Codex leads delivery from approved issue to reviewed draft PR. It coordinates implementation, tests, review, documentation and handoffs. Either CLI can take over an issue. Record one active lead and the next action in GitHub so both assistants avoid duplicate work. The owner sets priorities and approves scope changes, spending, permission changes, merges and external releases. Agents handle routine execution and bring unresolved decisions back with evidence and a recommendation.
+
+Assign source gathering to Hermes when available. For CS-02, give development Hermes a read-only research brief covering five NC bills, official version links, terms, quotas and unresolved access questions. Return a source table with retrieval times and evidence links. Codex checks the references and integrates the audit. Until runtime tools exist, keep this a supervised research task. Never rely on a private chat or assume a running Hermes process.
+
 ## Delegation
 
 Handle simple edits directly. For independent work the lead can run two or three workers in parallel. Pair an explorer mapping constraints with a researcher checking official sources, or a developer with QA designing fixtures. Use a separate reviewer and a documentation agent when useful. Assign disjoint writes in separate worktrees. The lead integrates, resolves conflicts, validates the complete result and reports it.
