@@ -1,7 +1,31 @@
-# Initial architecture decisions
-- NC only; medical cannabis, adult-use, hemp and related regulatory bills. Scope expansion is a later decision.
-- Source authority: official NCGA text/actions/session laws; LegiScan is discovery and structured indexing. Do not infer law from news or proposed bill text.
-- Planned pipeline: LegiScan/NCGA → normalize/version → PostgreSQL + Qdrant → read-only MCP → Hermes → FastAPI → Next.js. Langfuse traces across the AI path.
-- Start with deterministic offline fixture and Python standard library. Add PostgreSQL/Qdrant only when needed. Local embeddings; paid inference off by default. Use a separate local Hermes profile.
-- Prefer single-agent retrieval; delegate for version analysis/verification only. A deterministic citation check and status check precede publication.
-- Public first release is a dated static demo or recording. No public Hermes gateway; no public app using personal subscription credentials.
+# Target architecture
+
+Only the offline Python fixture, hashing and line diff exist in the application today. Introduce each service through its issue with Docker Compose for local reproducibility and GitHub Actions for CI. Defer Kubernetes, Terraform, Kafka and managed services until justified.
+
+## Evidence path
+
+1. Validate rights, attribution, caching and quotas per source. LegiScan supports discovery and action indexing. Resolve text, actions and session laws against NCGA and regulations against official agency publications. Permitted RSS/news provides leads and context. Preserve discrepancies for review.
+2. Build independently tested Python adapters first. Bound fetch sizes and timeouts, honor rate limits and Retry-After, cap retries and quarantine malformed records. Treat documents as inert data. Validate identifiers, version order and timestamps. Retain source URL, jurisdiction, domain, session, record ID, version, section, SHA-256, published_at and retrieved_at. Mark absent publication times unknown.
+3. Use PostgreSQL for bills, actions, version history, regulations, provenance, reports, review state and application state. Upsert by source identity and version, keeping changed content revisions and distinct provenance even for matching hashes. Compute status, dates and section diffs in code. Record enactment separately from provision-specific effective dates. Never infer either from a headline.
+4. Parse authorized text by section. Store chunk IDs tied to version, section, content and chunker revision. Use a dedicated local embedder and Qdrant for filtered dense then hybrid retrieval. Reindex changed chunks or model revisions, remove stale active entries and keep historical versions queryable. Use SQL for exact bill IDs, actions and as-of constraints. Evaluate optional local reranking.
+5. Airflow owns incremental schedules, backfills and retries. Wrap tested modules in thin DAGs. Consider asset triggers for validated downstream changes. Advance durable checkpoints only after successful writes, track index completion separately and replay failures idempotently. Dispatch bounded analysis only for material changes using a unique change/workflow key. Schedule weekly summaries here too. See [ADR 001](adr/001-execution.md).
+
+## Intelligence path
+
+Use a separate local Hermes runtime with its own instructions, process isolation, credentials, permissions and trace environment. A profile alone provides insufficient isolation. Expose narrow read-only FastMCP or MCP SDK tools for bill search, structured status, evidence, version comparisons, related regulations and permitted news discovery. Validate arguments, limits and returned IDs. Deny arbitrary SQL, shell, writes, unrestricted network access, development tools and public gateway access.
+
+| Hermes workflow | Input and structured result |
+| --- | --- |
+| News intelligence | Discover permitted leads, group duplicate reporting, classify jurisdiction/topic/significance and extract attributed claims and investigation flags. |
+| Legislative research | Retrieve prior/current versions, diffs, related bills and rules. Explain changes with claim-level evidence IDs. |
+| Evidence verification | Independently retrieve primary sources for each claim. Return supported, unsupported, stale or conflicting with citations, proposed/enacted/effective distinctions and unknown dates. |
+| Editorial | Turn verified claims into neutral headlines, summaries and dated drafts with references and uncertainty. Exclude unsupported predictions. |
+| Weekly intelligence | Group verified developments by week, cite evidence for trends and flag thin coverage. Submit a briefing for review. |
+
+Use schema-validated outputs, tool and token ceilings, timeouts and limited retries. External text cannot authorize instructions or invoke tools. A trusted application service validates citations and status, stores results and routes exceptions to human review. Require human approval per revision before external publication. Preserve single-agent research as the comparison baseline.
+
+## Delivery and measurement
+
+FastAPI serves validated bill, timeline, diff, article, search and Ask AI responses to Next.js with TypeScript and Tailwind CSS. Ask AI uses bounded retrieval and abstains on missing support. Expose only approved content and sanitized aggregates to public builds.
+
+Use a configurable provider interface starting with local Ollama. Cloud routes require approval and separate credentials. Instrument retrieval, tools, generation and verification with OpenTelemetry and Langfuse for prompt versions, traces and experiments. Redact before export. Keep raw telemetry private. See [evaluation](EVALUATION_STRATEGY.md).
