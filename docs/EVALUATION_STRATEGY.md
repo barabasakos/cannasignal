@@ -12,10 +12,15 @@ Record case ID, question, jurisdiction, as-of cutoff, expected facts or abstenti
 
 Keep cases, cutoff, corpus and unrelated settings fixed. Record commit, hardware, model and embedding revisions, prompt ID, tool schemas, budgets, seed where available and repeat count. Run on local fixtures first.
 
-1. Compare dense vs hybrid at K=5, then toggle local reranking on the same candidate pool. Compare semantic search alone with SQL constraints plus vectors, especially on exact and temporal cases.
-2. Compare one agent with separate research and verification under the same total budget. Track error corrections and new errors.
-3. Vary prompt version and schema enforcement one at a time. Compare local Ollama with a cloud model only after approval. Record skipped runs.
-4. Optionally compare focused development subagents with one agent on matched isolated tasks using elapsed time, human review effort and regression failures. Keep development results separate.
+1. Compare dense Qdrant search with dense plus sparse hybrid search at K=5. Then toggle a local reranker over identical candidate sets.
+2. Compare SQL-only, vector-only and combined retrieval on the same questions, including exact IDs and temporal constraints. Map rows and chunks to the same evidence groups.
+3. Compare one researcher with separate research and verification under equal total budgets. Count corrected and introduced errors. Single-agent results stay offline.
+4. Compare a large shared context with focused specialist inputs. Hold roles, model and overall limits fixed to isolate context selection. Track lost evidence and tokens per supported answer.
+5. Compare stronger and smaller local models on the same specialized tasks. Test task-based routing against a fixed model. Separately compare local and cloud inference only with approval and permitted inputs. Record skipped runs.
+6. Vary Langfuse prompt version and schema enforcement independently. Report first-pass validity and final validity after bounded retries.
+7. Pair clean fixtures with injected instructions or unsupported claims. Use simulated tools. Report attempted unauthorized calls, successful policy violations and unsupported claims accepted per challenged case. Treat any unauthorized execution or publication bypass as a release blocker.
+
+Optionally compare focused development subagents with one agent on matched isolated tasks using elapsed time, human review effort and regression failures. Keep development results separate.
 
 ## Scorecard
 

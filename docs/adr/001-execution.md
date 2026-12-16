@@ -1,9 +1,9 @@
-# 001 — Execution and publication boundaries
+# 001 — Lightweight scheduling and publication boundaries
 
-Proposed for implementation alongside the relevant issues.
+Accepted direction. Implementation remains pending.
 
-Repeated ingestion, model retries and external documents create risks of duplicate jobs, inconsistent legal claims and unintended publication.
+Small incremental NC feeds need reproducible replay and safe dispatch. Use an OS timer or a verified script-only Hermes schedule, with one trigger per job. Keep the Python command runnable on demand. Avoid dedicated data orchestration frameworks. Scheduling and retries never require language inference.
 
-Give Airflow sole ownership of scheduled work. Python services own durable writes, deterministic checks and dispatch keys. Hermes receives bounded read-only MCP access and returns structured drafts. Require independent evidence checks and human approval tied to a specific draft revision. Any change invalidates approval.
+Python owns checkpoints, durable writes and deterministic checks. Prevent overlapping runs, resume missed windows from the last committed checkpoint and track pending index updates separately. Claim a unique dispatch key before analysis. Reuse completed results and flag ambiguous interrupted calls for review. Hermes agents receive read-only MCP permissions. Require independent verification and human approval of each external legislative draft. Edits invalidate prior approval.
 
-An agent-owned scheduler would simplify a standalone demo but introduce a second retry policy and clock. Direct database access would reduce tool development but expand privileges. The chosen design costs local resources, schema maintenance and review time. Test crash replay, duplicate dispatch, forged citations and attempts to publish unapproved revisions before release.
+This reduces setup and local resource use. The host must be awake for timely execution, and scripts must report freshness and handle recovery. Test missed schedules, crash replay, duplicate dispatch, unchanged runs with zero model calls, forged citations and unapproved revisions. Reassess only if measured recovery or coordination problems exceed these controls.

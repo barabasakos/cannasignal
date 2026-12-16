@@ -26,9 +26,9 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 | 16 | 15 | 12 | Replace dashboard framing with responsive editorial shell and searchable bill tracker, official links and freshness. |
 | 17 | 16 | 8 | Bill timeline and responsive comparison. Split Ask AI to 32. |
 | 18 | 06,13 | 10 | Incremental Python sync, checkpoint replay, changed vectors only and daily change log. Move scheduling to 26. |
-| 19 | 08,12 | 12 | Paired dense/hybrid, reranking and SQL plus vector runs with failure analysis. |
-| 20 | 19,35 | 18 | Expand to 50 reviewed cases. Compare single and multi-agent verification under equal budgets. |
-| 21 | 20,26,30,31,32,33,34 | 12 | Regression gate for injection, budgets, rate limits, secrets, approval bypass and public data leaks. Test controls in originating issues too. |
+| 19 | 08,12 | 14 | Compare dense/hybrid and local reranking, then SQL-only, vector-only and combined evidence retrieval. Report paired failures. |
+| 20 | 19,35 | 22 | Expand to 50 reviewed cases. Compare single vs multi-agent research and verification, then large vs focused contexts under equal budgets. |
+| 21 | 20,26,30,31,32,33,34 | 14 | Measure injection resistance and unsupported-claim acceptance against clean controls. Test budgets, rate limits, secrets, approval bypass and public data leaks. |
 | 22 | 21 | 8 | Prepare dated static demo, diagram, walkthrough and measured results. Require approval before publishing. |
 | 23 | 22 | 24 | Defer private beta. Separate approval for hosting, authentication, budgets, limits and restart checks. |
 | 24 | 22 | 4 | Reproducibility guide, measured interview evidence and retrospective. |
@@ -38,17 +38,17 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 | CS | After (CS) | Hours | Proposed acceptance |
 |---|---|---:|---|
 | 25 | 03 | 10 | Acquire authorized official NC text and version links. Parse sections and quarantine malformed inputs. |
-| 26 | 18,27 | 12 | Local Airflow DAGs for incremental runs and bounded change dispatch. Prove retries and backfills avoid duplicate analysis. |
+| 26 | 18,27 | 4 | Trigger the Python sync on one lightweight timer. Verify missed-run recovery, unique dispatch, freshness reporting and zero inference on unchanged input. |
 | 27 | 14 | 10 | Independent evidence verifier returns structured support, conflicts, stale evidence and uncertain dates. Reject invalid IDs. |
 | 28 | 05,10 | 12 | Permitted RSS adapters and MCP discovery. News agent groups duplicates, classifies significance and returns attributed leads and flags. |
-| 29 | 27,28,35 | 12 | Editorial agent produces cited drafts. Persist reports and approval history. Block unapproved revisions. |
-| 30 | 26,29 | 10 | Schedule RSS and agency refresh in Airflow with replay tests. Weekly agent summarizes verified trends with citations and review gate. One Airflow schedule per briefing. |
+| 29 | 27,28,35 | 12 | Editorial agent produces cited drafts. Persist reports and approval history. Require independent verification and human approval of the final draft before publication. Edits invalidate both. |
+| 30 | 26,29 | 8 | Reuse script scheduling for RSS and rules. Test replay and one cited briefing per week with verified developments, independent checks and human review. Skip inference on empty weeks. |
 | 31 | 16,29 | 16 | Approved article API, featured home feed, searchable archive, labeled articles, provenance and methodology. Test mobile and keyboard use. |
 | 32 | 17 | 8 | Ask AI with dated queries, linked answers, conflicting evidence and unavailable states. |
 | 33 | 16,35 | 14 | NC overview, searchable library and accessible US map with three policy layers, approved Hermes research, verification dates and explicit untracked states. |
-| 34 | 16,20,26,36 | 12 | AI Lab displays allowlisted aggregate pipeline, agent and evaluation snapshots. Test redaction and missing metrics. |
+| 34 | 16,20,26,36 | 12 | CannaSignal Lab shows sanitized ingestion health, freshness, index coverage, agent outcomes and experiments. Test redaction and unavailable metrics. |
 | 35 | 27 | 12 | Ingest approved agency rules, distinguish effective dates, expose cited lookup and test Hermes map research against proposals and conflicting rules. |
-| 36 | 12 | 6 | Compare local prompt versions and structured output reliability. Record paired errors, tokens and latency. |
+| 36 | 12 | 10 | Compare local prompt versions, schema reliability and small vs strong models per task. Test allowlisted routing and report quality, tokens and latency. |
 | 37 | 36 | 6 | Optional approved cloud comparison with fixed cases and spending cap. |
 | 38 | 24 | 6 | Optional development experiment on matched tasks with isolated branches and human review time. |
 
@@ -59,4 +59,8 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 - P1 completes the portfolio with 16–17, 28–34, then 21–22 and 24. These remain required for the full release. Security checks start with each feature.
 - P2 defers 23, 37 and 38. None blocks release.
 
-The full portfolio through 24 needs an estimated **339 hours**. Optional beta (24 h), cloud comparison (6 h) and tooling study (6 h) bring the all-in estimate to **375 hours**. At 6–10 focused hours per week the core takes roughly 34–57 weeks. These are planning estimates, not measured productivity. The original estimate omitted substantial integration, editorial, evaluation and review work.
+The revised core totals **341 hours**. Scheduling and briefing work (26, 30) drops by 10 hours. Broader retrieval, context, security and routing experiments (19, 20, 21, 36) add 12 hours. The net change is +2 hours.
+
+AI-focused tickets (06–12, 14, 19–21, 27–30, 32, 36) account for 184 hours, about 54% of core effort. This groups whole tickets by primary purpose, including some integration and security work.
+
+Optional beta (24 h), cloud comparison (6 h) and tooling study (6 h) bring the all-in estimate to **377 hours**. At 6–10 focused hours per week the core takes roughly 34–57 weeks. These are planning estimates, not measured productivity. The original estimate omitted substantial integration, editorial, evaluation and review work.

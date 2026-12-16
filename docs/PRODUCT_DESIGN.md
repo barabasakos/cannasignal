@@ -10,8 +10,8 @@ Use [The Beer Wiki](https://thebeerwiki.com/) as a reference for simple organiza
 - Policy opens the NC overview, a searchable regulatory library and an interactive US map. Provide separate medical, adult-use and hemp views with dated sources and a keyboard-accessible text list. Display **Not tracked** for every unimplemented jurisdiction or layer. Distinguish unknown evidence from prohibition using text alongside color.
 - Ask AI accepts dated questions, links answers to evidence and displays conflicts or insufficient evidence. Methodology explains coverage, freshness, source authority, model limitations, human review, corrections and the no-legal-advice boundary.
 
-## AI Lab at /lab
+## CannaSignal Lab at /lab
 
-Link separately from the publication. Show architecture, stack, GitHub and technical docs. Provide dated pipeline health and ingestion counts, aggregate Hermes run outcomes and indexed document totals. Compare retrieval, citation accuracy, groundedness, prompt/model versions, single/multi-agent verification, local/cloud inference, latency and measured costs. Link methodology, sample sizes and limitations.
+Link separately from the publication. Show architecture, stack, GitHub and technical docs. Show last successful ingestion by source, failed refresh counts, document freshness, indexed versus pending versions and aggregate Hermes run outcomes. Separate the latest source publication date from the last successful check. Compare retrieval, citation accuracy, groundedness, prompt/model versions, single/multi-agent verification, local/cloud inference, latency and measured costs. Link methodology, sample sizes and limitations.
 
 Publish an allowlisted aggregate snapshot only. Suppress identifying details, prompts, private traces, credentials and admin links. Label examples illustrative and missing measurements unavailable. Never substitute zero for missing observations.

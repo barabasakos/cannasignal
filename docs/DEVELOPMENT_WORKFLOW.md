@@ -9,6 +9,12 @@ Codex CLI and Hermes are interchangeable in a local macOS terminal. Keep command
 5. Update relevant docs and ADRs. Open a linked draft PR against main for approved work, report CI and update the issue within authorization. Record estimated vs actual focused hours when known. Review checks and wait for human merge approval. Verify acceptance before closure.
 6. Explain the engineering principle, alternatives, trade-offs and reproduction steps. Before compaction, reset or handoff, persist issue, branch, commit or pending files, decisions, test commands/outcomes, failures, blockers and next action in the PR, issue or local handoff if posting is restricted.
 
+## AI experiment scope
+
+For an AI change, specify the failure case, baseline, variable, dataset and success measures before implementation. Delegate independent grading or adversarial tests where useful. Record token limits, tool permissions, stop conditions and measured trade-offs in the PR. Keep mandatory independent publication checks even when testing a single-agent baseline offline.
+
+Use existing tools first. Consider LangGraph for complex agent state, LiteLLM for provider routing, Ragas or Promptfoo for evaluation gaps, or vLLM for measured local serving bottlenecks only when an approved issue identifies a concrete need. Document the simpler alternative, incremental cost and comparison before adopting a dependency.
+
 ## Default ownership
 
 Codex leads delivery from approved issue to reviewed draft PR. It coordinates implementation, tests, review, documentation and handoffs. Either CLI can take over an issue. Record one active lead and the next action in GitHub so both assistants avoid duplicate work. The owner sets priorities and approves scope changes, spending, permission changes, merges and external releases. Agents handle routine execution and bring unresolved decisions back with evidence and a recommendation.

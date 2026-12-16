@@ -1,6 +1,6 @@
 # CannaSignal project context
 
-Build a portfolio publication covering North Carolina cannabis and hemp legislation, regulation and relevant news. Demonstrate full-stack delivery, retrieval, autonomous research and LLMOps with reproducible evidence. A useful interview demonstration follows one official amendment from ingestion through a section diff, a verified explanation, a cited reader answer and a measured comparison in the AI Lab.
+Build a portfolio publication covering North Carolina cannabis and hemp legislation, regulation and relevant news. The primary goal is to demonstrate AI engineering through reproducible experiments. Spend most development time on Hermes research and verification, controlled MCP tools, Qdrant retrieval, context and model selection, observability and reliability. Keep ingestion small enough to reproduce locally. A useful interview demonstration follows one official amendment from ingestion through a section diff, a verified explanation, a cited reader answer and a measured comparison in CannaSignal Lab.
 
 Start with medical cannabis, adult use and hemp in NC. Keep jurisdiction, session and domain on records. Prove the NC workflow before adding jurisdictions, federal coverage or a generic policy framework. Monetization, user accounts and production scale are deferred. The first public artifact can be a dated static snapshot and recorded walkthrough with local interactive features clearly identified.
 
