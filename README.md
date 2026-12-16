@@ -17,6 +17,15 @@ Work on one unblocked ticket per branch. Add tests, run both first-run commands,
 
 `backlog.csv` is the source of truth for ticket definitions and estimates. Edit it rather than `CannaSignal_Backlog.csv`, the original snapshot. Tests check required fields, unique IDs, dependency references and cycles, and ordered whole-hour estimates. Separate multiple dependencies with commas inside a quoted CSV field.
 
+## Automated checks
+Review every check before merging. CI runs on pull requests, pushes to `main`, manual dispatch and Mondays at 07:23 UTC. Feature branch pushes without a PR do not run CI.
+
+- Python 3.11–3.15: tests with warnings treated as errors, then the synthetic demo.
+- Python quality: Ruff bug and security checks, ty type checking, and at least 90% combined line and branch coverage for `cannasignal`.
+- Workflow and secret checks: actionlint validates workflows; Gitleaks scans history reachable from the checked-out commit with redaction. If a real credential is detected, revoke or rotate it immediately; deleting it in a later commit is not enough.
+
+CI runs with read-only repository access and no application keys. `ci/requirements.txt` pins CI-only Python wheels for Linux x86-64 on Python 3.12. Dependabot checks these packages and GitHub Actions weekly. Review updates before merging; update the actionlint and Gitleaks release URLs and SHA-256 checksums together manually.
+
 ## One-time setup for a new repository only
 Skip this section for an existing checkout. For a fresh archive without Git history, install Git and the GitHub CLI, then run:
 ```sh
@@ -39,7 +48,7 @@ Check for an existing CannaSignal project before creating a private one with the
 Use Status to track Backlog → Ready → In Progress → In Review → Done. Move a ticket to Ready only after its dependencies are complete. Keep issue descriptions and board fields in sync manually when the CSV changes. The GitHub CLI needs `read:project` to inspect the board or `project` to edit it.
 
 ## Status
-Implemented: synthetic data fixture, deterministic diff, tests, CI scaffold, backlog and issue seeder. Planned: real data connector, database, RAG, Hermes/MCP, Langfuse and website. No live endpoints or API credentials included.
+Implemented: synthetic data fixture, deterministic diff, tests, CI checks, backlog and issue seeder. Planned: real data connector, database, RAG, Hermes/MCP, Langfuse and website. No live endpoints or API credentials included.
 
 ## Data policy
 Primary source: https://www.ncleg.gov/Legislation/Legislation. Discovery: https://legiscan.com/datasets. Preserve attribution, source versions and official links. No legal advice; do not present proposals as law. No secrets or bulk third-party data in Git.

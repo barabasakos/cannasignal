@@ -7,7 +7,8 @@ import subprocess
 
 
 def gh(*args):
-    return subprocess.check_output(["gh", *args], text=True).strip()
+    # Fixed GitHub CLI executable with separate arguments, never a shell command.
+    return subprocess.check_output(["gh", *args], text=True).strip()  # noqa: S603, S607
 
 
 def main():
