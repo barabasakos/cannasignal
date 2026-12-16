@@ -1,0 +1,25 @@
+id,sprint,epic,priority,low_hours,estimate_hours,high_hours,depends_on,title,acceptance_criteria
+CS-01,1,Foundation,P0,1,2,3,,Initialize repository and board,Private repo; README; CI; board fields; first PR merged.
+CS-02,1,Data,P0,2,3,5,CS-01,Validate NC data and usage rights,"Record 5 relevant official bills, versions, URLs, terms and source hierarchy."
+CS-03,1,Data,P0,3,4,7,CS-02,Build LegiScan connector,Fetch 5 bills and actions; cache responses; retry on 429; redact key.
+CS-04,1,Data,P0,2,3,5,CS-03,Normalize versioned data,"Schema for bills, actions and document versions; SHA-256 dedup; repeat run unchanged."
+CS-05,2,Data,P0,2,3,5,CS-04,Persist metadata and text,PostgreSQL migrations and upserts; raw source links; repeatable seed.
+CS-06,2,Retrieval,P0,3,4,6,CS-05,Chunk and embed legislative text,Section-aware chunks; local embeddings; Qdrant index with version and jurisdiction filters.
+CS-07,2,Retrieval,P0,2,3,5,CS-06,Implement search baseline,"Top-k search returns source URL, bill, version, section and excerpt."
+CS-08,2,Evaluation,P0,2,3,5,CS-07,Create 20-question baseline dataset,"Human-reviewed questions, expected evidence, unsupported cases; report Recall@5."
+CS-09,3,Agents,P0,2,3,5,CS-07,Configure Hermes provider and isolation,Local or permitted subscription auth; gateway bound locally; no shell or write tools.
+CS-10,3,Agents,P0,3,4,6,"CS-07,CS-09",Expose read-only MCP tools,"search_bills, get_bill_status, get_evidence; schema validation; no arbitrary SQL."
+CS-11,3,Agents,P0,2,3,5,CS-10,Build grounded research assistant,Answers cite retrieved IDs; status uses structured data; abstains without evidence.
+CS-12,3,Observability,P0,2,3,5,CS-11,Instrument Langfuse,"Trace generation, tool calls, retrieval and latency; redact secrets; export sample trace."
+CS-13,4,Product,P0,2,3,5,CS-05,Build deterministic version diff,Compare two normalized texts; insert/delete sections; test amendment fixture.
+CS-14,4,Agents,P0,3,4,7,"CS-11,CS-13",Add change analyst and verifier,Delegate only for comparisons; validate citations/status; flag uncertain effective dates.
+CS-15,4,Product,P0,2,3,5,"CS-11,CS-13",Expose FastAPI endpoints,"Health, bills, versions, diff and ask endpoints; validated responses and timeouts."
+CS-16,5,Product,P0,3,5,8,CS-15,Create Next.js dashboard,"Bill list, filters, as-of timestamp and official links; responsive layout."
+CS-17,5,Product,P0,3,4,7,"CS-15,CS-16",Build bill details and AI chat,"Timeline, side-by-side diff, cited answer with link and uncertainty state."
+CS-18,5,Data,P0,2,3,5,"CS-05,CS-13",Incremental sync and daily digest,Update changed records only; local scheduled job; deterministic change log.
+CS-19,6,Evaluation,P0,3,4,7,"CS-08,CS-12",Compare hybrid retrieval and reranking,"Same frozen dataset; report Recall@5, latency, token use; retain baseline."
+CS-20,6,Evaluation,P0,3,5,8,"CS-14,CS-19",Run 50-case agent evaluation,"Compare one vs delegated agent; citation support, status, abstention; log costs."
+CS-21,6,Security,P0,2,3,5,"CS-15,CS-20",Harden and regression-test,"Injection fixtures, request limits, budgets, secret scanning and negative tests."
+CS-22,7,Release,P0,2,3,5,"CS-17,CS-18,CS-21",Publish portfolio demo,"README, diagram, metrics, recorded demo; static snapshot with as-of date."
+CS-23,7,Release,P1,2,3,6,CS-22,Optional live private beta,"Auth, rate limits, API budget and deploy checklist; verify persistence and restart."
+CS-24,7,Release,P0,1,2,4,CS-22,Document decisions and resume evidence,"Record benchmark results, tradeoffs, setup and retrospective; no invented metrics."

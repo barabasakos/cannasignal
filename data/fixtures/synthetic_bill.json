@@ -1,0 +1,15 @@
+{
+  "bill_id": "SYNTHETIC-001",
+  "jurisdiction": "TEST",
+  "status": "illustrative_only",
+  "versions": [
+    {
+      "id": "v1",
+      "text": "Section 1. A fictional reporting program is proposed.\nSection 2. Reports are due annually."
+    },
+    {
+      "id": "v2",
+      "text": "Section 1. A fictional reporting program is proposed.\nSection 2. Reports are due quarterly."
+    }
+  ]
+}
