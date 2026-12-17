@@ -28,11 +28,13 @@ python scripts/seed_issues.py
 The seed command previews titles without writing to GitHub. Verify the target with `gh repo view` before running `python scripts/seed_issues.py --apply` with issue write access. It skips exact title matches, including closed issues. It does not update existing issues or configure Projects.
 
 ## GitHub Project setup
-Check for an existing CannaSignal project before creating a private one with the Board template. Link the repository and add its existing issues. Use these fields from the approved issues:
+Check for an existing CannaSignal project before creating a private one with the Board template. Link the repository and add its existing issues. Verify the board has these fields:
 
 - Single select: Priority, Sprint, Epic
 - Number: Low (hours), Estimate (hours), High (hours)
 - Text: Dependencies (`depends_on`)
+
+Copy Priority, Epic, Estimate and Dependencies from the current GitHub issues. The approved revision omits Sprint and Low/High estimates. Leave missing values blank pending approval and preserve any existing entries for review.
 
 Use Status to track Backlog → Ready → In Progress → In Review → Done. Move a ticket to Ready only after its dependencies are complete. Keep issue descriptions and board fields in sync manually when approved estimates or scope change. The GitHub CLI needs `read:project` to inspect the board or `project` to edit it.
 
