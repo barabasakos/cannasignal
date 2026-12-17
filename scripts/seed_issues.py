@@ -2,12 +2,13 @@
 import argparse
 import csv
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 
 def gh(*args):
-    return subprocess.check_output(["gh", *args], text=True).strip()
+    # Fixed GitHub CLI executable with separate arguments, never a shell command.
+    return subprocess.check_output(["gh", *args], text=True).strip()  # noqa: S603, S607
 
 
 def main():
