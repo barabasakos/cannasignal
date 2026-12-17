@@ -1,12 +1,12 @@
-# Proposed backlog revision · approval pending
+# Approved backlog revision
 
-Snapshot of #1–24 at review. All open, no closed issues. Keep existing IDs and completed work. Update in place after approval, checking for intervening changes first. New IDs are tentative CS identifiers, independent of GitHub numbering. Never reseed. Both CSVs retain the original 80-hour plan.
+Applied and verified on GitHub. CS-01–24 map to issues #1–24. CS-25–38 map to #27–40 in order because #25 and #26 are pull requests. Use CS IDs for dependencies. GitHub issues hold current status and scope. Never reseed. Both CSVs retain the original 80-hour plan.
 
-Rows give proposed prerequisites and acceptance changes. Keep compatible existing checks. Hours estimate remaining focused work for one developer including tests, review and docs, excluding waiting, this planning pass and completed work. Assume five sample bills, limited authorized feeds, a local Mac, one jurisdiction and a dated demo. Re-estimate after rights checks, first index and first model run. Parsing variations, hardware limits and manual review are the largest uncertainties.
+Rows give approved prerequisites and acceptance changes. Keep compatible existing checks. Hours estimate remaining focused work for one developer including tests, review and docs, excluding waiting, this planning pass and completed work. Assume five sample bills, limited authorized feeds, a local Mac, one jurisdiction and a dated demo. Re-estimate after rights checks, first index and first model run. Parsing variations, hardware limits and manual review are the largest uncertainties.
 
 ## Existing issues
 
-| CS | After (CS) | Hours | Proposed scope |
+| CS | After (CS) | Hours | Approved scope |
 |---|---|---:|---|
 | 01 | – | 1 | Finish only. Private visibility verified. Confirm board fields and CI disposition for #26. Retain merged #25. |
 | 02 | 01 | 6 | Audit five NC bills, versions, links, source hierarchy, terms, quotas and storage/redistribution boundaries including rules and RSS. |
@@ -35,7 +35,7 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 
 ## New work and splits
 
-| CS | After (CS) | Hours | Proposed acceptance |
+| CS | After (CS) | Hours | Approved acceptance |
 |---|---|---:|---|
 | 25 | 03 | 10 | Acquire authorized official NC text and version links. Parse sections and quarantine malformed inputs. |
 | 26 | 18,27 | 4 | Trigger the Python sync on one lightweight timer. Verify missed-run recovery, unique dispatch, freshness reporting and zero inference on unchanged input. |
@@ -52,7 +52,7 @@ Rows give proposed prerequisites and acceptance changes. Keep compatible existin
 | 37 | 36 | 6 | Optional approved cloud comparison with fixed cases and spending cap. |
 | 38 | 24 | 6 | Optional development experiment on matched tasks with isolated branches and human review time. |
 
-## Proposed priority and forecast
+## Approved priority and forecast
 
 - P0 first milestone (69 h) covers 01–08 and 25 through the measured retrieval baseline. Keep 02 next after foundation acceptance.
 - P0 next covers 09–15, 18–20, 26–27 and 35–36. Prove bounded research and evaluation before expanding presentation.

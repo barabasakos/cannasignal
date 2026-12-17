@@ -8,4 +8,4 @@
 - Separate development and runtime permissions. Never read or commit secrets, tokens, personal data or downloaded corpora. Keep sensitive data out of logs and traces. Stay within this project.
 - Require explicit approval for paid usage, cloud resources, external publication, security changes, merges or direct pushes to main. Never weaken safeguards or use personal subscriptions for public inference.
 - Update docs, decisions and estimates. Record tests, blockers, trade-offs and next steps before handoff or compaction. For approved issues update GitHub and open a linked draft PR within authorization.
-- Consult [design](docs/PRODUCT_DESIGN.md), [evaluation](docs/EVALUATION_STRATEGY.md) and [decisions](docs/adr/) as relevant. [Proposed scope](docs/BACKLOG_PROPOSAL.md) requires approval before issue edits.
+- Consult [design](docs/PRODUCT_DESIGN.md), [evaluation](docs/EVALUATION_STRATEGY.md) and [decisions](docs/adr/) as relevant. Use the [approved baseline](docs/BACKLOG_PROPOSAL.md) for context. Seek approval for further scope changes.

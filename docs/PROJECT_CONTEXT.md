@@ -18,4 +18,4 @@ Success means readers can verify dated claims and engineers can reproduce experi
 
 At origin/main 60e2252 the starter has a synthetic hash/diff demo, six passing local tests, CI scaffold and an issue seeder. PR #25 merged. PR #26 adds broader checks and had a passing rerun but remained open. Issues #1–24 were open, none closed. No live ingestion, database, agents, benchmarks or UI yet. Recheck GitHub before acting.
 
-Finish #1 by checking CI disposition and board fields. Project access was unavailable without read:project. Then seek approval for #2, the five-bill source and rights audit. The [proposal](BACKLOG_PROPOSAL.md) is pending. GitHub holds durable progress. No private session history or agent setup is required.
+Finish #1 by checking CI disposition and board fields. Project access was unavailable without read:project. Then proceed to #2, the five-bill source and rights audit. The [backlog revision](BACKLOG_PROPOSAL.md) was approved. Deferred work still needs separate authorization. GitHub holds durable progress. No private session history or agent setup is required.

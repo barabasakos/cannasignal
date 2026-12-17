@@ -10,7 +10,7 @@ python -m cannasignal.demo
 The sample is deliberately synthetic, not a real NC bill. The demo produces a deterministic version diff and content hashes. Keep the fixture for offline regression tests as authorized connectors arrive.
 
 ## Roadmap
-Start with [project context](docs/PROJECT_CONTEXT.md), [architecture](docs/architecture.md) and [agent instructions](AGENTS.md). [GitHub issues](https://github.com/barabasakos/cannasignal/issues) define approved scope, dependencies and estimates. The [backlog revision](docs/BACKLOG_PROPOSAL.md) awaits approval.
+Start with [project context](docs/PROJECT_CONTEXT.md), [architecture](docs/architecture.md) and [agent instructions](AGENTS.md). [GitHub issues](https://github.com/barabasakos/cannasignal/issues) define approved scope, dependencies and estimates. The [approved backlog](docs/BACKLOG_PROPOSAL.md) records the planning baseline.
 
 ## Development workflow
 Follow the [development workflow](docs/DEVELOPMENT_WORKFLOW.md) for one approved issue per branch. Both CSVs are historical planning inputs. Tests validate `backlog.csv` fields, IDs, dependencies, cycles and whole-hour ranges. The seeder matches exact titles only. Never rerun it to reconcile renamed issues.
